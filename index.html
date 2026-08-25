@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>سوق البناء الذكي</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header><div class="brand">سوق<span>البناء</span></div><nav><a href="#market">السوق</a><a href="#quote">أنشئ طلب</a><a href="#orders">طلباتي</a></nav><button class="cart" onclick="openCart()">🛒 السلة <b id="cartCount">0</b></button></header>
+<main>
+<section class="hero"><div><p class="eyebrow">منصة B2B للمواد الإنشائية والكهربائية</p><h1>اكتب احتياجك…<br/><span>ونحن نقارن لك السوق.</span></h1><p>قارن أسعار عدة مجهزين، اختر الماركة والجودة، واجمع الطلب والتوصيل من مكان واحد.</p><button class="primary" onclick="document.querySelector('#quote').scrollIntoView({behavior:'smooth'})">ابدأ طلبك</button></div><div class="hero-card"><div class="mini">أحدث طلب</div><strong>مواد كهربائية لمشروع سكني</strong><div class="line"><span>سويج 20 قطعة</span><b>3 عروض</b></div><div class="line"><span>سبوت 30 قطعة</span><b>5 عروض</b></div><div class="line"><span>كيبل 2.5mm × 200m</span><b>4 عروض</b></div><div class="best">💡 وفر متوقع: <b>185,000 د.ع</b></div></div></section>
+<section id="quote" class="section"><div class="section-head"><div><p class="eyebrow">01 / اطلب المواد</p><h2>شنو تحتاج؟</h2></div><button class="ghost" onclick="addExample()">تعبئة مثال</button></div><div class="quote-box"><div class="form-row"><input id="item" placeholder="مثال: سويج 16 أمبير"/><input id="qty" type="number" min="1" value="10" placeholder="الكمية"/><select id="unit"><option>قطعة</option><option>متر</option><option>كرتون</option><option>علبة</option></select><button class="primary" onclick="addRequest()">+ أضف</button></div><div id="requestList" class="request-list"><div class="empty">أضف المواد حتى نبني لك مقارنة أسعار.</div></div><button class="compare" onclick="compare()">🔎 قارن عروض المجهزين</button></div></section>
+<section id="market" class="section"><div class="section-head"><div><p class="eyebrow">02 / مقارنة السوق</p><h2>عروض المجهزين</h2></div><span class="status">● أسعار تجريبية للنسخة الأولية</span></div><div id="offers" class="offers"></div></section>
+<section id="orders" class="section"><p class="eyebrow">03 / لوحة المتابعة</p><h2>طلبك في مكان واحد</h2><div class="stats"><div><small>إجمالي الطلبات</small><strong>12</strong></div><div><small>متوسط التوفير</small><strong>8.7%</strong></div><div><small>مجهزون موثوقون</small><strong>38</strong></div><div><small>قيمة مشتريات</small><strong>4.8M د.ع</strong></div></div></section>
+</main>
+<footer>سوق البناء الذكي — MVP تجريبي © 2026</footer>
+<div id="drawer" class="drawer"><div class="drawer-head"><h3>سلة الطلب</h3><button onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="drawer-foot"><b>المجموع التقريبي</b><strong id="total">0 د.ع</strong><button class="primary" onclick="alert('تم إرسال طلب التسعير التجريبي')">إرسال طلب تسعير</button></div></div><div id="backdrop" class="backdrop" onclick="closeCart()"></div>
+<script src="app.js"></script>
+</body></html>
